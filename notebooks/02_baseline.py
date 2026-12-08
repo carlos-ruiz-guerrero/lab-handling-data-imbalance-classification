@@ -3,8 +3,14 @@
 
 Converted from 02_baseline.ipynb for use in PyCharm / plain Python.
 Requires: pandas, numpy, matplotlib, seaborn, scikit-learn, imbalanced-learn
-Data expected at: Customer-Churn.csv (same folder) or adjust the path below.
+
+Expected layout (script lives in notebooks/):
+  project/
+  ├── data/raw/Customer-Churn.csv
+  └── notebooks/02_baseline.py   ← this file
 """
+
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -22,10 +28,16 @@ from imblearn.under_sampling import RandomUnderSampler
 from imblearn.pipeline import make_pipeline
 
 # ---------------------------------------------------------------------------
+# Paths (anchored to this script so they work from any CWD)
+# ---------------------------------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent          # .../notebooks
+PROJECT_ROOT = BASE_DIR.parent                      # project root
+DATA_PATH = PROJECT_ROOT / "data" / "raw" / "Customer-Churn.csv"
+
+# ---------------------------------------------------------------------------
 # 1. Load the dataset
 # ---------------------------------------------------------------------------
-# Adjust path if the CSV is not in the same folder as this script
-churnData = pd.read_csv("Customer-Churn.csv")
+churnData = pd.read_csv(DATA_PATH)
 print(churnData.head())
 
 # ---------------------------------------------------------------------------

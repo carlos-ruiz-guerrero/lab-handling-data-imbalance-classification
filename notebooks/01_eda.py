@@ -5,7 +5,12 @@ Goal: understand the data and measure the class imbalance before modelling.
 
 Converted from 01_eda.ipynb for use in PyCharm / plain Python.
 Requires: pandas, matplotlib, seaborn
-Data expected at: ../data/raw/Customer-Churn.csv
+
+Expected layout (script lives in notebooks/):
+  project/
+  ├── data/raw/Customer-Churn.csv
+  ├── notebooks/01_eda.py   ← this file
+  └── reports/figures/      ← created automatically
 """
 
 from pathlib import Path
@@ -15,10 +20,12 @@ import pandas as pd
 import seaborn as sns
 
 # ---------------------------------------------------------------------------
-# Paths & theme
+# Paths & theme  (anchored to this script so they work from any CWD)
 # ---------------------------------------------------------------------------
-DATA_PATH = Path("../data/raw/Customer-Churn.csv")
-FIG_DIR = Path("../reports/figures")
+BASE_DIR = Path(__file__).resolve().parent          # .../notebooks
+PROJECT_ROOT = BASE_DIR.parent                      # project root
+DATA_PATH = PROJECT_ROOT / "data" / "raw" / "Customer-Churn.csv"
+FIG_DIR = PROJECT_ROOT / "reports" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 COLORS = {"No": "#2a78d6", "Yes": "#eb6834"}

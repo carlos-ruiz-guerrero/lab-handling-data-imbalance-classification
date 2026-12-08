@@ -6,8 +6,14 @@ Resampling is applied to the training set only.
 Converted from 03_resampling.ipynb for use in PyCharm / plain Python.
 Requires: pandas, numpy, matplotlib, scikit-learn
 Optional: imbalanced-learn (for SMOTE)
-Data expected at: ../data/raw/Customer-Churn.csv
+
+Expected layout (script lives in notebooks/):
+  project/
+  ├── data/raw/Customer-Churn.csv
+  └── notebooks/03_resampling.py   ← this file
 """
+
+from pathlib import Path
 
 import pandas as pd
 import numpy as np
@@ -26,9 +32,16 @@ from sklearn.metrics import (
 from sklearn.utils import resample
 
 # ---------------------------------------------------------------------------
+# Paths (anchored to this script so they work from any CWD)
+# ---------------------------------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent          # .../notebooks
+PROJECT_ROOT = BASE_DIR.parent                      # project root
+DATA_PATH = PROJECT_ROOT / "data" / "raw" / "Customer-Churn.csv"
+
+# ---------------------------------------------------------------------------
 # Load & basic cleaning
 # ---------------------------------------------------------------------------
-churnData = pd.read_csv("../data/raw/Customer-Churn.csv")
+churnData = pd.read_csv(DATA_PATH)
 churnData["TotalCharges"] = pd.to_numeric(churnData["TotalCharges"], errors="coerce")
 churnData["TotalCharges"] = churnData["TotalCharges"].fillna(
     churnData["TotalCharges"].median()
