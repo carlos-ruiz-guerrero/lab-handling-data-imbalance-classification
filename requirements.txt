@@ -4,4 +4,5 @@ matplotlib
 seaborn
 scikit-learn
 imbalanced-learn
-# jupyter
+streamlit==1.68.0
+joblib
